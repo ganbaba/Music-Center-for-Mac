@@ -1,0 +1,1 @@
+Clear-Host; Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; (Get-FileHash 'C:\Users\Lucas\Downloads\at3p_sample1.oma').Hash; Write-Output ('ROOT_EXISTS='+(Test-Path 'C:\Users\Lucas\Documents\MusicCenterUICapture-20261203-recapture'))

@@ -1,0 +1,38 @@
+{
+  "targetScreenshot": {
+    "width": 2732,
+    "height": 1536,
+    "format": "JPEG"
+  },
+  "windowsDesktop": {
+    "width": 1366,
+    "height": 736
+  },
+  "musicCenterWindowDPI": 96,
+  "macCaptureWindowLogical": {
+    "width": 1366,
+    "height": 768
+  },
+  "observedBackingScale": 2,
+  "connection": {
+    "customResolution": "1366 x 736",
+    "retinaOptimization": false,
+    "dynamicResolution": false,
+    "startFullscreen": false,
+    "allMonitors": false,
+    "colorDepth": 32
+  },
+  "verifiedModes": {
+    "captureScreenshot": [
+      2732,
+      1536
+    ],
+    "operationScreenshot": [
+      1736,
+      1000
+    ],
+    "switch": "Window menu: fit session to window; double-click title bar to toggle native zoom"
+  },
+  "postCaptureImageResize": false,
+  "originalsPreserved": true
+}

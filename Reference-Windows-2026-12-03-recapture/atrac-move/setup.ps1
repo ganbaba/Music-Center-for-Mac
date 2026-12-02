@@ -1,0 +1,1 @@
+$r='C:\Users\Lucas\Documents\MusicCenterUICapture-20261203-recapture'; if(Test-Path $r){throw 'Directory exists'}; New-Item -ItemType Directory ($r+'\move-source'),($r+'\moved-originals') | Out-Null; Copy-Item 'C:\Users\Lucas\Downloads\at3p_sample1.oma' ($r+'\move-source\atrac-move.oma'); Write-Output ('COPY_BYTES='+(Get-Item ($r+'\move-source\atrac-move.oma')).Length)

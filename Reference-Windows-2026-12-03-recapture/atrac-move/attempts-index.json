@@ -1,0 +1,12 @@
+[
+  {
+    "file": "attempts/01-encoded-input-parser-error.jpg",
+    "label": "输入解析失败；未完成源文件准备，不计作核验通过",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 432086,
+    "sha256": "12cbbe7bcf253ed029a2c0b885fa8b10cf83c555503444a69f4e1f79d073d160",
+    "source": "/var/folders/32/9n0kfpcd2mg84n2vnm7tgfnr0000gn/T/com.openai.sky.CUAService/Windows App Screenshot 2026-12-03 at 00.49.21.jpeg",
+    "capturedAt": "2026-12-02T16:49:21.047Z"
+  }
+]
