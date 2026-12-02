@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Asia/Hong_Kong",
+  "source": "Windows App Lucas / Music Center for PC via Computer Use; original JPEG bytes (temporary .png suffix was corrected without conversion)",
+  "captures": [
+    {
+      "file": "capture/01-move-options.jpg",
+      "label": "移动选项",
+      "sha256": "ad87777321b56451232a0d8a64b716fa16ca8f55d58cd6b3be732f47d9493c97",
+      "bytes": 165841,
+      "width": 1800,
+      "height": 1080,
+      "format": "jpeg",
+      "source": "/private/tmp/music-center-four-20261202/cua-move-options.png"
+    },
+    {
+      "file": "capture/02-ready.jpg",
+      "label": "磁盘空间准备",
+      "sha256": "de74401a090a5d6d183f394a9672931fc2ef1d2b15ad21b60681702675120864",
+      "bytes": 147073,
+      "width": 1800,
+      "height": 1080,
+      "format": "jpeg",
+      "source": "/private/tmp/music-center-four-20261202/cua-move-confirm.png"
+    },
+    {
+      "file": "capture/03-converting-100.jpg",
+      "label": "实际转换100%",
+      "sha256": "9237985b17631047bdf4f97c400b989e5c6ce7e794995e359011a1270776bbfc",
+      "bytes": 113940,
+      "width": 1800,
+      "height": 1080,
+      "format": "jpeg",
+      "source": "/private/tmp/music-center-four-20261202/cua-move-running.png"
+    },
+    {
+      "file": "capture/04-completed.jpg",
+      "label": "实际转换完成",
+      "sha256": "6ffb4d68cd24b9634ebef8f53a9f42f4994fbb9bbeb96a474e6baa25b34e04cc",
+      "bytes": 108385,
+      "width": 1800,
+      "height": 1080,
+      "format": "jpeg",
+      "source": "/private/tmp/music-center-four-20261202/cua-move-result.png"
+    },
+    {
+      "file": "capture/05-source-after.jpg",
+      "label": "源目录FLAC",
+      "sha256": "15cbc4ee16b2c43c6c897b3de4e60174a872e1cb470eb5824c6d1dd8cc1490db",
+      "bytes": 157639,
+      "width": 1800,
+      "height": 1080,
+      "format": "jpeg",
+      "source": "/private/tmp/music-center-four-20261202/cua-source-after.png"
+    },
+    {
+      "file": "capture/06-target-artist.jpg",
+      "label": "艺术家子目录",
+      "sha256": "a25653d061de73f65300cc5fc351457fcf89c02d4d7fa952495f0d71ce0fef9c",
+      "bytes": 160072,
+      "width": 1800,
+      "height": 1080,
+      "format": "jpeg",
+      "source": "/private/tmp/music-center-four-20261202/cua-target-after.png"
+    },
+    {
+      "file": "capture/07-target-album.jpg",
+      "label": "专辑子目录",
+      "sha256": "bca82aed4e8cc5c689c12038143e867559870e3f46e3e57482f2c83d2f799522",
+      "bytes": 156869,
+      "width": 1800,
+      "height": 1080,
+      "format": "jpeg",
+      "source": "/private/tmp/music-center-four-20261202/cua-target-artist.png"
+    },
+    {
+      "file": "capture/08-moved-oma.jpg",
+      "label": "实际移动OMA",
+      "sha256": "7ca63b998d320fcd9c22e54f9b1514e8bc91ed8ac63ed3ee3128cdd8e9385100",
+      "bytes": 159249,
+      "width": 1800,
+      "height": 1080,
+      "format": "jpeg",
+      "source": "/private/tmp/music-center-four-20261202/cua-target-file.png"
+    },
+    {
+      "file": "capture/09-hash-verification.jpg",
+      "label": "哈希和文件状态核验",
+      "sha256": "ec277cb91332c4c6ce00bc4e042d6424f665ced6b415baf8570853f260e40f0b",
+      "bytes": 138226,
+      "width": 1800,
+      "height": 1080,
+      "format": "jpeg",
+      "source": "/private/tmp/music-center-four-20261202/cua-move-hashes.png"
+    }
+  ]
+}
