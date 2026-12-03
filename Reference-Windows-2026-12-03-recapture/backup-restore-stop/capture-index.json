@@ -1,0 +1,191 @@
+[
+  {
+    "file": "capture/01-library-before.jpg",
+    "label": "停止测试前完整曲库6首",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 291709,
+    "sha256": "aac2845e4682cfac96e60c8ba9e5d2323582b199cc19a663edc8d387b9b22112",
+    "capturedAt": "2026-12-03T03:09:20.208Z"
+  },
+  {
+    "file": "capture/02-rollback-completed.jpg",
+    "label": "本轮当前曲库原生回退备份完成",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 205186,
+    "sha256": "6a6f97392d7b25ffcb09bbe3cea605d1ff74416b665d7cd9aeb3213266849936",
+    "capturedAt": "2026-12-03T03:10:57.851Z"
+  },
+  {
+    "file": "capture/03-backup-stop-ready.jpg",
+    "label": "独立备份停止测试准备完成",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 223978,
+    "sha256": "8036e5e4d93cffb0719c7357544bbb5c75eb1b95c043c2f054407d6dd0c39b17",
+    "capturedAt": "2026-12-03T03:11:52.496Z"
+  },
+  {
+    "file": "capture/04-short-backup-completed.jpg",
+    "label": "首次短备份已完成，未取得停止确认，不计作停止成功",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 204228,
+    "sha256": "47860be67989040c548d1c6de64230dab1f39cdf8d6b5681af240bea11554202",
+    "capturedAt": "2026-12-03T03:12:38.112Z"
+  },
+  {
+    "file": "capture/05-sample-created.jpg",
+    "label": "独立静音WAV生成完成，1073741868字节",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 798886,
+    "sha256": "6f01b475c48a68e716694e888b32863bfeb2585c733399aab1466b447f095ef0",
+    "capturedAt": "2026-12-03T03:13:13.484Z"
+  },
+  {
+    "file": "capture/06-sample-imported.jpg",
+    "label": "原版导入独立静音样例完成，曲库临时7首",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 314922,
+    "sha256": "50923aa9ae681cb415c13d1ea9d7f6696c1ba09abcc55112231f5d8a05942d69",
+    "capturedAt": "2026-12-03T03:14:04.643Z"
+  },
+  {
+    "file": "capture/07-backup-large-ready.jpg",
+    "label": "包含独立样例的1.1GB备份就绪",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 224489,
+    "sha256": "88abfca9fd66bca4f3f1025b114ebeece8801b90ca6f55537bd8e5cdedd901cc",
+    "capturedAt": "2026-12-03T03:14:37.667Z"
+  },
+  {
+    "file": "capture/08-one-gb-backup-completed.jpg",
+    "label": "1.1GB备份仍在停止生效前完成，未计作停止成功",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 204821,
+    "sha256": "42b628b71cf7fd11266989806958c55402bccbc08e60eabb5e58b71478facde7",
+    "capturedAt": "2026-12-03T03:15:37.030Z"
+  },
+  {
+    "file": "capture/09-backup-cross-volume-ready.jpg",
+    "label": "跨卷F独立备份停止测试就绪",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 217782,
+    "sha256": "298c6bd88b971ec99e5c48040fc7a75a39574199a15e398620f4501fefaec71b",
+    "capturedAt": "2026-12-03T03:21:58.840Z"
+  },
+  {
+    "file": "capture/10-backup-stop-confirmation.jpg",
+    "label": "实际备份96%时停止确认：停止会损坏途中创建的备份数据，默认否",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 235221,
+    "sha256": "332eae6f8e53a433ab95f7d804d6b700f63465563ec05b143ae2e27e1691c723",
+    "capturedAt": "2026-12-03T03:22:12.198Z"
+  },
+  {
+    "file": "capture/11-backup-stopped-return-library.jpg",
+    "label": "确认停止备份后直接返回7首曲库，无单独完成页",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 301506,
+    "sha256": "c12a71330f8580ccbf54f15771e34cc932874fd661719e6cf942b52895734a62",
+    "capturedAt": "2026-12-03T03:22:33.593Z"
+  },
+  {
+    "file": "capture/12-backup-stop-disk-check.jpg",
+    "label": "停止后独立备份目录已移除，源WAV仍存在",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 771047,
+    "sha256": "f848c377144f24dc8350bcba872c4a646f25aebd93d41a342d8234f608058e98",
+    "capturedAt": "2026-12-03T03:23:18.433Z"
+  },
+  {
+    "file": "capture/13-restore-source-target.jpg",
+    "label": "完整7首测试备份恢复到本轮F卷独立目标",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 277186,
+    "sha256": "4d6305ea82a4723f715f97196978141cc41b5a49d27749bdcd436d4f237f5643",
+    "capturedAt": "2026-12-03T03:24:24.854Z"
+  },
+  {
+    "file": "capture/14-restore-stop-ready.jpg",
+    "label": "恢复停止测试就绪，F卷独立目标",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 237932,
+    "sha256": "82d79a31b9dceda74b5c64c429fae9c545eb4d7e4cd7940f98b75ca3b394efeb",
+    "capturedAt": "2026-12-03T03:24:36.926Z"
+  },
+  {
+    "file": "capture/15-restore-stop-confirmation.jpg",
+    "label": "实际恢复96%时停止确认，说明回到恢复前状态，默认否",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 243931,
+    "sha256": "1b4afb0889205de1792202bf4f0f1674570d85fcd0c15bfab5163591e9674090",
+    "capturedAt": "2026-12-03T03:24:49.885Z"
+  },
+  {
+    "file": "capture/16-restore-stopped-return-library.jpg",
+    "label": "确认停止恢复后直接返回原7首测试曲库，无单独完成页",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 301538,
+    "sha256": "eb5ad3e80e653c19af738e156765fb35aeefeaf6eb3fa0610a02eefb3aaeff92",
+    "capturedAt": "2026-12-03T03:25:23.830Z"
+  },
+  {
+    "file": "capture/17-restore-stop-disk-check.jpg",
+    "label": "恢复停止后独立Music Center输出已移除，回退备份存在",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 653853,
+    "sha256": "ff0e1d8700cad682ea5f73964c8f3b9e40389481a160f60256b6928ec9f81400",
+    "capturedAt": "2026-12-03T03:26:03.957Z"
+  },
+  {
+    "file": "capture/18-final-rollback-ready.jpg",
+    "label": "恢复本轮开始前6首备份到原地址",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 231070,
+    "sha256": "e6fa7e3a72879fa36f2614d747ba15274fe232af594a2a5a52b35e86627b2d1b",
+    "capturedAt": "2026-12-03T03:26:29.912Z"
+  },
+  {
+    "file": "capture/19-final-rollback-completed.jpg",
+    "label": "本轮开始前6首曲库原地址恢复完成",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 183439,
+    "sha256": "e79359c12352336c33e717223f2bf70fb6086d31ae145866f15f7da866843ab1",
+    "capturedAt": "2026-12-03T03:26:39.669Z"
+  },
+  {
+    "file": "capture/20-final-library-six.jpg",
+    "label": "清理测试登记后完整曲库回到原6首",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 290712,
+    "sha256": "5db0ab57903c466b87da7d242167a59b3120c0341d709f5edbd4d6b3e315c6ca",
+    "capturedAt": "2026-12-03T03:26:56.418Z"
+  },
+  {
+    "file": "capture/21-original-audio-sha256.jpg",
+    "label": "最终6首原音频SHA256与本轮回退备份一致",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 248491,
+    "sha256": "c91f140aaf8321afecb6a07e67321ad065a0d9b825435f83bdc3665efe3da4a3",
+    "capturedAt": "2026-12-03T03:30:02.040Z"
+  }
+]

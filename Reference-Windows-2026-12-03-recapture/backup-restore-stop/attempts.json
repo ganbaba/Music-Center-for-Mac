@@ -1,0 +1,47 @@
+{
+  "backupAttemptsWithoutStop": [
+    {
+      "name": "backup-stop-01",
+      "sizeDisplayed": "0.1GB",
+      "result": "completed before stop took effect; not stop success",
+      "evidence": [
+        "capture/03-backup-stop-ready.jpg",
+        "capture/04-short-backup-completed.jpg"
+      ]
+    },
+    {
+      "name": "backup-stop-02",
+      "sizeDisplayed": "1.1GB",
+      "result": "completed before stop took effect; used as complete restore source",
+      "evidence": [
+        "capture/07-backup-large-ready.jpg",
+        "capture/08-one-gb-backup-completed.jpg"
+      ]
+    },
+    {
+      "name": "backup-stop-03",
+      "sizeDisplayed": "1.1GB",
+      "target": "new compressed-backups only",
+      "result": "completed; no stop confirmation captured; no formal screenshot saved"
+    }
+  ],
+  "readOnlyVerificationAttempts": [
+    {
+      "result": "failed",
+      "reason": "packageRoot field null; actual field is packageRootDir"
+    },
+    {
+      "result": "failed",
+      "reason": "backup .audio paths do not map directly to source music directory; coverart path missing"
+    },
+    {
+      "result": "passed",
+      "script": "verify-final-audio.ps1",
+      "observed": {
+        "BASELINE_AUDIO_FILES": 6,
+        "MATCHED_AUDIO_SHA256": 6,
+        "PASS_ORIGINAL_AUDIO_CONTENT": true
+      }
+    }
+  ]
+}

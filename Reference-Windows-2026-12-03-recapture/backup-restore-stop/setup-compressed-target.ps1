@@ -1,0 +1,1 @@
+$r=Join-Path $env:USERPROFILE 'Documents\MusicCenterStopCapture-20261203';$p=$r+'\compressed-backups';if(Test-Path $p){throw 'Target exists'};New-Item -ItemType Directory $p | Out-Null;compact /C /I /Q $p;Get-Item $p | Select FullName,Attributes;compact /C /I /Q ($r+'\restore-target')

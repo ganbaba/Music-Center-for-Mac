@@ -1,5 +1,9 @@
 # Music Center for Mac
 
+## 2026-12-03 Windows 备份与恢复停止参考
+
+已实测补齐两个流程的停止确认及确认停止后的结果，保存21张2732×1536原始JPEG。两次均在实际96%时确认停止，随后直接返回原曲库；未完成的独立备份和恢复输出目录已自动移除。结束恢复原6首曲库，六首源音频SHA-256与本轮回退备份一致。[参考图集与实际记录](Reference-Windows-2026-12-03-recapture/backup-restore-stop/README.md)。本轮仅补参考，Mac恢复安全停止仍待实现。
+
 ## 2026-12-03 ATRAC 原文件归档对齐
 
 选择“移动至指定文件夹”时，Mac 版现在按“艺人／专辑／原文件名”归档；缺少标签时使用 `Unknown Artist/Unknown Album`。同名文件不覆盖。选定目录只是归档根目录，转换后的 AAC／FLAC 仍放在源音频目录，选择“勿移出原始文件夹”则不改变源文件位置。[Windows 实机参考](Reference-Windows-2026-12-03-recapture/atrac-move/README.md)。

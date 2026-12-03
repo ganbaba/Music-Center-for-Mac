@@ -1,0 +1,1 @@
+$r=Join-Path $env:USERPROFILE 'Documents\MusicCenterStopCapture-20261203';$p='F:\MusicCenterStopCapture-20261203\restore-target\Music Center';'RESTORE_OUTPUT_EXISTS='+(Test-Path $p);'ROLLBACK_METADATA_EXISTS='+(Test-Path ($r+'\backups\rollback-current\_MCBackup.json'))
