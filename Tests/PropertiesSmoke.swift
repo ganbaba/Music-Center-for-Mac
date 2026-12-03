@@ -183,13 +183,21 @@ func verifyProperties(in root: URL) async throws {
         try check(!names.contains("Music Center") && !names.contains { $0.hasPrefix(".music-center-restore-audio-") },
                   "failed relocation leaves no published or temporary audio")
     }
+    // This destination passed the confirmation page before a competing item appeared.
+    _ = try library.restoreDestination(in: destinationTests)
     let occupied = destinationTests.appending(path: "Music Center")
     let occupant = Data("keep existing file".utf8)
     try occupant.write(to: occupied)
     do {
         _ = try await library.restore(candidate, preferences: prefs, audioFolder: destinationTests)
         throw PropertyFailure(message: "restore overwrote an existing destination")
-    } catch is RestoreFailure {}
+    } catch let failure as RestoreFailure {
+        try check(failure.message == "无法写入恢复目的地。无法恢复数据。请指定其他文件夹。",
+                  "a destination blocked after confirmation shows the Windows runtime write error")
+    }
+    let afterDestinationCollision = Library(directory: library.directory)
+    try check(afterDestinationCollision.tracks == originalTracks
+              && afterDestinationCollision.propertyRecords == beforeWriteFailure, "runtime collision leaves the on-disk library intact")
     let occupiedAfter = try Data(contentsOf: occupied)
     try check(occupiedAfter == occupant, "existing target file preserved")
     try FileManager.default.removeItem(at: occupied)

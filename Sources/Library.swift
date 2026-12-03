@@ -265,21 +265,26 @@ final class Library {
         return candidate
     }
 
-    func restoreDestination(in folder: URL) throws -> URL {
+    func restoreDestination(in folder: URL, startingRestore: Bool = false) throws -> URL {
         let target = try Self.backupLocation(folder.appending(path: "Music Center", directoryHint: .isDirectory), outside: directory)
         let parent = target.deletingLastPathComponent()
         guard try parent.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true else {
             throw RestoreFailure(message: "请选择可用的恢复文件夹。")
         }
         guard !FileManager.default.fileExists(atPath: target.path) else {
+            if startingRestore { throw Self.restoreDestinationWriteFailure }
             throw RestoreFailure(message: "所选位置已有 Music Center 项目，请选择其他文件夹。")
         }
         return target
     }
 
+    private nonisolated static var restoreDestinationWriteFailure: RestoreFailure {
+        RestoreFailure(message: "无法写入恢复目的地。无法恢复数据。请指定其他文件夹。")
+    }
+
     func restore(_ candidate: RestoreCandidate, preferences: PreviewPreferences, audioFolder: URL? = nil) async throws -> URL {
         let source = try backupSource()
-        let destination = try audioFolder.map { try restoreDestination(in: $0) }
+        let destination = try audioFolder.map { try restoreDestination(in: $0, startingRestore: true) }
         let previous = try preferences.snapshot()
         let restored = try preferences.decodeSnapshot(candidate.settings)
         let writeSettings = preferences.restorationWriter()
@@ -333,7 +338,11 @@ final class Library {
                           parentIdentity.isEqual(currentParent) else {
                         throw RestoreFailure(message: "恢复目的地已更改，请重新选择文件夹。")
                     }
-                    try FileManager.default.moveItem(at: stage, to: destination)
+                    do {
+                        try FileManager.default.moveItem(at: stage, to: destination)
+                    } catch CocoaError.fileWriteFileExists {
+                        throw Self.restoreDestinationWriteFailure
+                    }
                     publishedAudio = destination
                 } catch let failure as RestoreFailure {
                     throw failure

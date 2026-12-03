@@ -1,5 +1,6 @@
 import AVFoundation
 import CryptoKit
+import Darwin
 import Foundation
 
 enum ATRACConversion {
@@ -51,10 +52,8 @@ enum ATRACConversion {
             let pcm = max(min(bytes, Int64.max / 1024) * 64, Int64(min(max(seconds, 0), 1_000_000) * 384_000))
             try add(source.deletingLastPathComponent(), bytes: max(1_048_576, pcm * 3))
             if let folder {
-                guard folder.standardizedFileURL.resolvingSymlinksInPath() != source.deletingLastPathComponent() else {
-                    throw Failure(message: "原文件已在所选文件夹中，请选择其他文件夹或选择勿移出原始文件夹。")
-                }
-                try add(folder, bytes: bytes)
+                let archive = try archiveDestination(for: track, source: source, under: folder)
+                try add(archive.existingParent, bytes: bytes)
             }
         }
         return volumes.map { Space(id: $0.key, name: $0.value.0, total: $0.value.1,
@@ -72,18 +71,114 @@ enum ATRACConversion {
         return Data(hash.finalize())
     }
 
-    private static func archive(_ source: URL, into folder: URL) throws -> URL {
+    static func archiveComponents(for track: Track) -> [String] {
+        func component(_ value: String, fallback: String) -> String {
+            let forbidden = CharacterSet(charactersIn: "/\\:<>?*|\"").union(.controlCharacters)
+            let trimmed = value.components(separatedBy: forbidden).joined(separator: "–")
+                .trimmingCharacters(in: .whitespacesAndNewlines.union(CharacterSet(charactersIn: ".")))
+                .precomposedStringWithCanonicalMapping
+            var safe = ""
+            for character in trimmed {
+                if safe.utf8.count + String(character).utf8.count > 240 { break }
+                safe.append(character)
+            }
+            return safe.isEmpty ? fallback : safe
+        }
+        return [component(track.artist, fallback: "Unknown Artist"), component(track.album, fallback: "Unknown Album")]
+    }
+
+    private struct ArchiveDestination {
+        var existingParent: URL
+        var missing: [URL]
+        var folder: URL { missing.last ?? existingParent }
+    }
+
+    private static func itemType(at url: URL) throws -> FileAttributeType? {
+        do {
+            return try FileManager.default.attributesOfItem(atPath: url.path)[.type] as? FileAttributeType
+        } catch let error as CocoaError where error.code == .fileNoSuchFile || error.code == .fileReadNoSuchFile {
+            return nil
+        }
+    }
+
+    private static func archiveDestination(for track: Track, source: URL, under folder: URL) throws -> ArchiveDestination {
+        let root = folder.standardizedFileURL.resolvingSymlinksInPath()
+        guard try itemType(at: root) == .typeDirectory else {
+            throw Failure(message: "请选择可用的原文件归档文件夹。")
+        }
+        var destination = ArchiveDestination(existingParent: root, missing: [])
+        for component in archiveComponents(for: track) {
+            let next = destination.folder.appending(component: component, directoryHint: .isDirectory)
+            if destination.missing.isEmpty, let type = try itemType(at: next) {
+                guard type == .typeDirectory else {
+                    throw Failure(message: "归档路径被同名文件或符号链接占用：\n\(next.path)")
+                }
+                destination.existingParent = next
+            } else {
+                destination.missing.append(next)
+            }
+        }
+        let sourceParent = source.deletingLastPathComponent()
+        let destinationParent = destination.folder
+        let sourceID = try sourceParent.resourceValues(forKeys: [.fileResourceIdentifierKey]).fileResourceIdentifier
+        let destinationID = destination.missing.isEmpty
+            ? try destinationParent.resourceValues(forKeys: [.fileResourceIdentifierKey]).fileResourceIdentifier : nil
+        guard destinationParent.path != sourceParent.path,
+              sourceID?.isEqual(destinationID) != true else {
+            throw Failure(message: "原文件已在归档文件夹中，请选择其他文件夹或选择勿移出原始文件夹。")
+        }
+        return destination
+    }
+
+    private struct Archive: Sendable {
+        let file: URL
+        let createdFolders: [URL]
+
+        func removeUncommittedCopy() {
+            try? FileManager.default.removeItem(at: file)
+            ATRACConversion.removeEmptyFolders(createdFolders)
+        }
+    }
+
+    private static func removeEmptyFolders(_ folders: [URL]) {
+        for folder in folders.reversed() {
+            _ = folder.withUnsafeFileSystemRepresentation { path in path.map { Darwin.rmdir($0) } ?? -1 }
+        }
+    }
+
+    private static func archive(_ source: URL, track: Track, under root: URL) throws -> Archive {
+        let fm = FileManager.default
+        let destination = try archiveDestination(for: track, source: source, under: root)
+        var created: [URL] = []
+        var published = false
+        defer { if !published { removeEmptyFolders(created) } }
+        for folder in destination.missing {
+            do {
+                try fm.createDirectory(at: folder, withIntermediateDirectories: false)
+                created.append(folder)
+            } catch {
+                guard try itemType(at: folder) == .typeDirectory else { throw error }
+            }
+        }
+        let rechecked = try archiveDestination(for: track, source: source, under: root)
+        guard rechecked.missing.isEmpty, rechecked.folder == destination.folder else {
+            throw Failure(message: "原文件归档位置已更改，请重新选择文件夹。")
+        }
+        let folder = rechecked.folder
         let stage = folder.appending(path: ".music-center-atrac-\(UUID().uuidString)", directoryHint: .isDirectory)
-        try FileManager.default.createDirectory(at: stage, withIntermediateDirectories: false)
-        defer { try? FileManager.default.removeItem(at: stage) }
+        try fm.createDirectory(at: stage, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
+        defer { try? fm.removeItem(at: stage) }
         let copy = stage.appending(component: source.lastPathComponent)
-        try FileManager.default.copyItem(at: source, to: copy)
+        try fm.copyItem(at: source, to: copy)
         let stem = source.deletingPathExtension().lastPathComponent
         for index in 1...10_000 {
             let name = index == 1 ? source.lastPathComponent : "\(stem) (\(index)).\(source.pathExtension)"
             let target = folder.appending(component: name)
-            do { try FileManager.default.moveItem(at: copy, to: target); return target }
-            catch CocoaError.fileWriteFileExists { continue }
+            do {
+                try fm.moveItem(at: copy, to: target)
+                published = true
+                return Archive(file: target, createdFolders: created)
+            } catch CocoaError.fileWriteFileExists { continue }
         }
         throw Failure(message: "原文件的目标文件夹中存在过多同名文件。")
     }
@@ -103,19 +198,19 @@ enum ATRACConversion {
         try Task.checkCancellation()
         let output = try await AudioExport.save(track, into: source.deletingLastPathComponent(),
                                                 format: format, bitrate: 256, decoder: decoder)
-        var archived: URL?
+        var archived: Archive?
         var committed = false
         defer {
             if !committed {
                 try? FileManager.default.removeItem(at: output)
-                if let archived { try? FileManager.default.removeItem(at: archived) }
+                archived?.removeUncommittedCopy()
             }
         }
         try Task.checkCancellation()
         guard try await io({ try digest(source) }) == before else { throw Failure(message: "转换期间原文件已更改，请重新扫描。") }
         if let folder {
-            archived = try await io { try archive(source, into: folder) }
-            guard let archived, try await io({ try digest(archived) }) == before else {
+            archived = try await io { try archive(source, track: track, under: folder) }
+            guard let archived, try await io({ try digest(archived.file) }) == before else {
                 throw Failure(message: "原文件副本校验失败，源文件已保留。")
             }
         }
@@ -132,9 +227,9 @@ enum ATRACConversion {
                     try FileManager.default.removeItem(at: source)
                 }
             } catch {
-                issue = "转换已保存，原文件未能移出；两处文件均保留。\n\(source.path)\n\(archived.path)"
+                issue = "转换已保存，原文件未能移出；两处文件均保留。\n\(source.path)\n\(archived.file.path)"
             }
         }
-        return Result(source: track, output: output, archivedOriginal: archived, issue: issue)
+        return Result(source: track, output: output, archivedOriginal: archived?.file, issue: issue)
     }
 }

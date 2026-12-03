@@ -1,5 +1,13 @@
 # Music Center for Mac
 
+## 2026-12-03 ATRAC 原文件归档对齐
+
+选择“移动至指定文件夹”时，Mac 版现在按“艺人／专辑／原文件名”归档；缺少标签时使用 `Unknown Artist/Unknown Album`。同名文件不覆盖。选定目录只是归档根目录，转换后的 AAC／FLAC 仍放在源音频目录，选择“勿移出原始文件夹”则不改变源文件位置。[Windows 实机参考](Reference-Windows-2026-12-03-recapture/atrac-move/README.md)。
+
+恢复向导确认后，若目的地在点击“开始”前被同名项目占用，或发布已复制音频时发生同名冲突，显示 Windows 实测文案“无法写入恢复目的地。无法恢复数据。请指定其他文件夹。”不覆盖冲突项目，也不替换当前曲库。[Windows 恢复参考](Reference-Windows-2026-12-03-recapture/restore/README.md)。
+
+本轮验证：Mac Release 与隔离测试程序构建通过；真实 OMA 转 AAC／FLAC、FLAC 解码后 PCM 逐字节一致、同名保护、阻止符号链接、转换提交失败清理，以及目标冲突时保留现有曲库均通过。未替换安装版、未读写用户曲库，未进行图形界面逐屏验收。
+
 ## 2026-11-27 ATRAC 向导
 
 “工具 → 批量转化ATRAC”已有按 Windows 原图组织的完整向导：扫描实际曲库，选择 AAC／FLAC、保留或移动原文件，检查空间，再执行转换。成功后保留曲目 ID 和播放列表关系并更新路径，支持停止及逐文件错误详情。18 个实际界面状态（含解码器选择器补验）及真实音频验证通过；平台差异和图集见[本轮快照](Snapshots/2026-11-27-atrac/README.md)。
