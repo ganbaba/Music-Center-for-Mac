@@ -1,0 +1,119 @@
+[
+  {
+    "file": "capture/00-backup-ready.jpg",
+    "label": "当前曲库新建回退备份：准备开始",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 221933,
+    "sha256": "7974bbb49ff9366506fbc2d702362f5363b720bfcf478fc2c3d0af536a9cf816",
+    "capturedAt": "2026-12-02T17:27:58.142Z"
+  },
+  {
+    "file": "capture/01-backup-completed.jpg",
+    "label": "当前曲库回退备份已完成",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 203622,
+    "sha256": "09012259899b2f552ff3427acaabef862b4b775af55b926184fdff8b0d1eeba9",
+    "capturedAt": "2026-12-02T17:28:07.487Z"
+  },
+  {
+    "file": "capture/02-runtime-source-target.jpg",
+    "label": "有效的新备份及独立运行失败目标",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 273079,
+    "sha256": "5a55ef7792004ee3a2bf840c7778c71821b5cd2647da3f5c2929e79d160e066f",
+    "capturedAt": "2026-12-02T17:29:04.859Z"
+  },
+  {
+    "file": "capture/03-runtime-ready.jpg",
+    "label": "源目标检查通过、尚未设置写入障碍",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 241218,
+    "sha256": "998454aef038ab95c692fbb841268e8b4d087d1b4b9dbb0a614bdb3723598a21",
+    "capturedAt": "2026-12-02T17:29:13.824Z"
+  },
+  {
+    "file": "capture/04-runtime-obstacle-evidence.jpg",
+    "label": "就绪后在独立目标创建零字节Music Center文件",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 424960,
+    "sha256": "3e53db864e52a408a84500d0098bca431e54320d865d27897a0da98aca511034",
+    "capturedAt": "2026-12-02T17:29:32.408Z"
+  },
+  {
+    "file": "capture/05-runtime-write-failed.jpg",
+    "label": "实际开始恢复后出现无法写入恢复目的地错误",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 222806,
+    "sha256": "8e0934d225a122919c2b81bfa85df344f396a51d55737950ba2e3a550c35a30a",
+    "capturedAt": "2026-12-02T17:29:47.625Z"
+  },
+  {
+    "file": "capture/06-original-source-target.jpg",
+    "label": "同一新备份选择恢复到原地址",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 261188,
+    "sha256": "a1601efb4654819f4f5e93ed2825b571903ad4b738bd77edb700ba2fd1e42ee1",
+    "capturedAt": "2026-12-02T17:30:17.822Z"
+  },
+  {
+    "file": "capture/07-resume-backup-and-dpi.jpg",
+    "label": "中断后确认当前状态备份元数据、数据目录及MC DPI96",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 744032,
+    "sha256": "59150f4013b673f8738051e22048471b37d851dbf6cb1536413cc0919d742cfb",
+    "capturedAt": "2026-12-03T02:32:49.611Z"
+  },
+  {
+    "file": "capture/08-library-before.jpg",
+    "label": "成功恢复前完整歌曲列表为6首",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 291270,
+    "sha256": "ea865f75d5ad39bd978bbdda88e628a9d52f6be4ccb2aa1270f298734ac2ebef",
+    "capturedAt": "2026-12-03T02:33:06.709Z"
+  },
+  {
+    "file": "capture/09-original-ready.jpg",
+    "label": "原地址成功恢复准备完成",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 232007,
+    "sha256": "a8943e3efb31fbc08ddf134317be53e29507d3eac65b551fb0cfd2ec65b0e9ba",
+    "capturedAt": "2026-12-03T02:33:44.648Z"
+  },
+  {
+    "file": "capture/10-restore-progress.jpg",
+    "label": "点击开始后实际恢复进度",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 200653,
+    "sha256": "2d5d973603c0dc2919e5f613b2dc0a46d474ebb09825d1e36e867387731aa94a",
+    "capturedAt": "2026-12-03T02:33:45.211Z"
+  },
+  {
+    "file": "capture/11-restore-completed.jpg",
+    "label": "原地址实际成功恢复完成",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 184279,
+    "sha256": "435bf66a9b73c165db593d8a4b66b5f5a28d63fd1628875041a717d325ea2f0b",
+    "capturedAt": "2026-12-03T02:33:53.471Z"
+  },
+  {
+    "file": "capture/12-library-after.jpg",
+    "label": "恢复完成后完整歌曲列表仍为6首",
+    "width": 2732,
+    "height": 1536,
+    "bytes": 291218,
+    "sha256": "ebf6f938194c7ae79d3312aeacb97752a1b83353530a5c3f6fd57a9059bed300",
+    "capturedAt": "2026-12-03T02:34:06.484Z"
+  }
+]

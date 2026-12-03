@@ -12,7 +12,7 @@
 
 “帮助”中的两个入口已改为独立只读窗口，支持完整信息复制、Windows 风格滚动条、紧凑布局和键盘关闭。系统数据来自当前 Mac；版本页读取实际 Mac 版本 **0.1.0（构建 1）**，另标注 Windows 参考版本 2.7.4。范围、14 张验收图与实际验证见 [本轮快照](Snapshots/2026-11-26-information/README.md) 和 [图集](Snapshots/2026-11-26-information/gallery.html)。
 
-Windows 原版实测已补齐[恢复进度、完成和运行时写入失败的参考图](Reference-Windows-2026-11-26-restore/README.md)。
+Windows 原版实测已补齐[恢复进度、完成和运行时写入失败的参考图](Reference-Windows-2026-12-03-recapture/restore/README.md)，2026-12-03已按2732×1536统一重采；[旧局部参考](Reference-Windows-2026-11-26-restore/README.md)保留。
 Mac 版[数据备份与恢复向导](#曲库备份与恢复)已有可运行流程。恢复页可在选源前查看空的日期和备注区域，选源后预览备份信息，并选择原地址或指定文件夹恢复音频。[指定文件夹恢复的验证与截图](Snapshots/2026-11-27-restore-destination/README.md)。
 
 
